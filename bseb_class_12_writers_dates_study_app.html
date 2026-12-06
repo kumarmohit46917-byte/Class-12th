@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light" data-fs="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4338ca">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BSEB 12 Writers">
+<title>BSEB Class 12 Writers &amp; Dates — Study App</title>
+<style>
+  :root{
+    --bg:#eef1f7; --card:#ffffff; --ink:#1a2233; --ink2:#5b6685; --line:#dde3f0;
+    --soft:#f5f7fc; --accent:#4338ca; --accent2:#6d28d9; --accentSoft:#eef0fd;
+    --good:#15803d; --goodBg:#e7f8ee; --bad:#b91c1c; --badBg:#fdeaea;
+    --warn:#b45309; --warnBg:#fef3c7;
+    --qfs:17px; --ofs:15px; --shadow:0 4px 18px rgba(26,34,51,.10);
+  }
+  html[data-theme="dark"]{
+    --bg:#0f1421; --card:#182032; --ink:#e8ecf6; --ink2:#9aa6c0; --line:#2b3550;
+    --soft:#131b2b; --accent:#7c83ff; --accent2:#a78bfa; --accentSoft:#1e2740;
+    --good:#4ade80; --goodBg:#12301f; --bad:#f87171; --badBg:#3a1a1a;
+    --warn:#fbbf24; --warnBg:#33250b;
+    --shadow:0 4px 20px rgba(0,0,0,.45);
+  }
+  html[data-fs="1"]{--qfs:15.5px;--ofs:13.5px}
+  html[data-fs="2"]{--qfs:17px;--ofs:15px}
+  html[data-fs="3"]{--qfs:19px;--ofs:16.5px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari","Helvetica Neue",Arial,sans-serif}
+  .app{height:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+
+  /* ---- Topbar ---- */
+  .topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;
+    padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--card);
+    border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(20,26,44,.05);z-index:20}
+  .iconbtn{width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid var(--line);
+    background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;
+    font-size:17px;cursor:pointer;transition:.15s}
+  .iconbtn:active{transform:scale(.94)}
+  .tb-title{flex:1 1 auto;min-width:0}
+  .tb-title .t1{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-title .t2{font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-btn{border:none;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;
+    background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .tb-btn:active{transform:scale(.96)}
+  .timer-pill{display:none;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+    background:var(--warnBg);color:var(--warn);font-size:12px;font-weight:800;white-space:nowrap}
+  .timer-pill.on{display:flex}
+  .pbar{height:3px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
+  .pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+
+  /* ---- Home Dashboard & Study Animation ---- */
+  .home-view{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 12px calc(24px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling:touch}
+  .home-wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+  .profile-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+  .prof-left{display:flex;align-items:center;gap:11px;min-width:0}
+  .prof-av{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:var(--accentSoft);
+    border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:24px}
+  .prof-meta{min-width:0}
+  .prof-name{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prof-sub{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .prof-edit{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;
+    padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+
+  /* Animated Study Hero */
+  .hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 20px;color:#fff;
+    background:linear-gradient(135deg,#312e81 0%,#4338ca 48%,#6d28d9 100%);
+    box-shadow:0 10px 30px rgba(67,56,202,.28);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.08)}
+  .hero::before{width:220px;height:220px;top:-70px;right:-40px;animation:pulseOrb 6s ease-in-out infinite}
+  .hero::after{width:140px;height:140px;bottom:-55px;left:18%;animation:pulseOrb 8s ease-in-out infinite reverse}
+  @keyframes pulseOrb{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.16);opacity:.9}}
+
+  .hero-left{position:relative;z-index:2;flex:1 1 280px;min-width:0}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;margin-bottom:10px}
+  .hero-title{font-size:22px;font-weight:800;line-height:1.25;margin:0 0 6px}
+  .hero-quote{font-size:13px;line-height:1.45;opacity:.92;margin:0 0 16px;max-width:480px}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .start-cta{border:none;border-radius:13px;padding:13px 22px;font-size:15px;font-weight:800;
+    background:#ffffff;color:#312e81;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;
+    box-shadow:0 6px 20px rgba(0,0,0,.22);transition:transform .16s}
+  .start-cta:hover{transform:translateY(-1px)}
+  .start-cta:active{transform:scale(.97)}
+  .sec-cta{border:1.5px solid rgba(255,255,255,.38);border-radius:13px;padding:11px 16px;font-size:13.5px;font-weight:700;
+    background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-family:inherit}
+
+  /* Animated Study Graphic (floating book + orbiting stars) */
+  .hero-anim{position:relative;z-index:2;flex:0 0 155px;height:145px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+  .orbit-ring{position:absolute;width:136px;height:136px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.32);
+    animation:spinSlow 16s linear infinite}
+  .orbit-dot{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fde047;
+    box-shadow:0 0 10px #fde047}
+  .float-book{animation:floatBook 3.4s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .spark{position:absolute;font-size:15px;animation:twinkle 2.4s ease-in-out infinite}
+  .spark.s1{top:10px;left:12px;animation-delay:0s}
+  .spark.s2{bottom:14px;right:10px;animation-delay:.8s}
+  .spark.s3{top:20px;right:18px;animation-delay:1.5s}
+  @keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  @keyframes floatBook{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes twinkle{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+
+  /* Stats Grid */
+  .stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:640px){.stats4{grid-template-columns:repeat(2,1fr)}}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;box-shadow:var(--shadow)}
+  .stat-card .sk{font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.4px}
+  .stat-card .sv{font-size:22px;font-weight:800;margin-top:4px;color:var(--ink)}
+  .stat-card .ss{font-size:11px;color:var(--ink2);margin-top:2px}
+
+  /* Quick Mode Cards */
+  .home-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:560px){.home-grid{grid-template-columns:1fr}}
+  .mode-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;
+    display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);
+    box-shadow:var(--shadow);transition:transform .12s}
+  .mode-card:active{transform:scale(.98)}
+  .mode-ic{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--accentSoft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:21px}
+  .mode-card.warn .mode-ic{background:var(--badBg);color:var(--bad)}
+  .mode-card.time .mode-ic{background:var(--warnBg);color:var(--warn)}
+  .mode-card.good .mode-ic{background:var(--goodBg);color:var(--good)}
+  .mode-txt{flex:1;min-width:0}
+  .mode-txt b{display:block;font-size:14px;margin-bottom:2px}
+  .mode-txt span{display:block;font-size:12px;color:var(--ink2);line-height:1.35}
+
+  .mastery-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  .mastery-card h3{margin:0 0 10px;font-size:13.5px;font-weight:800}
+  .m-row{margin-bottom:9px}
+  .m-row:last-child{margin-bottom:0}
+  .m-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;font-weight:600}
+  .m-top span:last-child{color:var(--ink2)}
+
+  /* ---- Quiz Stage ---- */
+  .stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:10px 12px 0;gap:9px;max-width:920px;width:100%;margin:0 auto}
+  .qcard{flex:1 1 auto;min-height:0;background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+  .qhead{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .qhead .n{font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--accent2)}
+  .qhead .tag{font-size:11px;color:var(--ink2);font-weight:600;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 15px 16px;-webkit-overflow-scrolling:touch}
+  .qtext{font-size:var(--qfs);font-weight:600;line-height:1.48;margin:0 0 14px}
+  .opts{display:grid;gap:9px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+    background:var(--soft);border:1.5px solid var(--line);border-radius:11px;
+    padding:11px 12px;font-size:var(--ofs);color:var(--ink);line-height:1.4;cursor:pointer;transition:.12s;font-family:inherit}
+  .opt:not(:disabled):active{transform:scale(.995)}
+  .opt .lbl{flex:0 0 24px;height:24px;border-radius:7px;background:var(--line);color:var(--ink2);
+    font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .opt.picked{border-color:var(--accent);background:var(--accentSoft)}
+  .opt.picked .lbl{background:var(--accent);color:#fff}
+  .opt.correct{background:var(--goodBg);border-color:var(--good)}
+  .opt.correct .lbl{background:var(--good);color:#fff}
+  .opt.wrong{background:var(--badBg);border-color:var(--bad)}
+  .opt.wrong .lbl{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:12px;border-radius:11px;padding:10px 12px;font-size:13.5px;line-height:1.48}
+  .fb.good{background:var(--goodBg);border-left:4px solid var(--good)}
+  .fb.bad{background:var(--badBg);border-left:4px solid var(--bad)}
+  .fb strong{display:block;margin-bottom:2px;font-size:12.5px;letter-spacing:.3px;text-transform:uppercase}
+  .solrow{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--soft);color:var(--ink2);border-radius:999px;
+    padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+  .chip:active{transform:scale(.96)}
+
+  .navrow{flex:0 0 auto;display:flex;gap:9px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+  .navrow button{flex:1;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
+  .navrow button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .navrow button:disabled{opacity:.4}
+
+  /* ---- Drawer ---- */
+  .scrim{position:fixed;inset:0;background:rgba(8,12,22,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;left:0;height:100%;width:min(88vw,356px);z-index:60;
+    background:var(--card);border-right:1px solid var(--line);
+    transform:translateX(-103%);transition:transform .28s cubic-bezier(.3,.9,.3,1);
+    display:flex;flex-direction:column;box-shadow:8px 0 30px rgba(0,0,0,.22)}
+  .drawer.open{transform:none}
+  .dhead{flex:0 0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 12px;border-bottom:1px solid var(--line);
+    display:flex;align-items:flex-start;gap:10px}
+  .dhead .dt{flex:1;min-width:0}
+  .dhead h3{margin:0;font-size:14.5px;line-height:1.3}
+  .dhead p{margin:3px 0 0;font-size:11.5px;color:var(--ink2)}
+  .dbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 14px 26px}
+  .sect{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink2);margin:16px 0 8px}
+  .sect:first-child{margin-top:2px}
+  .progwrap{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .progwrap .pt{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:7px}
+  .progwrap .pt b{color:var(--ink)}
+  .bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  .chlist{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;padding-right:2px}
+  .chitem{display:flex;align-items:center;gap:9px;text-align:left;width:100%;
+    background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 10px;
+    color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .chitem .num{flex:0 0 26px;height:24px;border-radius:7px;background:var(--line);color:var(--ink2);
+    font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .chitem .nm{flex:1;min-width:0;line-height:1.25}
+  .chitem .st{font-size:10px;color:var(--ink2);font-weight:600}
+  .chitem.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chitem.on .num{background:rgba(255,255,255,.22);color:#fff}
+  .chitem.on .st{color:rgba(255,255,255,.85)}
+
+  .setchips{display:flex;gap:6px;flex-wrap:wrap}
+  .setchips button{border:1px solid var(--line);background:var(--soft);color:var(--ink);
+    border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+  .setchips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .custom{display:flex;gap:7px;margin-top:9px}
+  .custom input{flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);color:var(--ink);
+    border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit}
+  .custom button{border:none;border-radius:10px;background:var(--accent);color:#fff;
+    font-weight:700;font-size:12.5px;padding:0 15px;cursor:pointer;font-family:inherit}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tile{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;
+    background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 11px;
+    color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;transition:.12s;font-family:inherit}
+  .tile:active{transform:scale(.97)}
+  .tile .ic{font-size:15px;line-height:1}
+  .tile .sub{font-size:10.5px;font-weight:500;color:var(--ink2)}
+  .tile.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tile.accent .sub{color:rgba(255,255,255,.8)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--soft);margin-bottom:8px}
+  .row .rl{font-size:12.5px;font-weight:600}
+  .row .rs{font-size:10.5px;color:var(--ink2);font-weight:500}
+  .switch{position:relative;width:42px;height:24px;flex:0 0 42px;border-radius:999px;
+    background:var(--line);border:none;cursor:pointer;transition:.2s}
+  .switch.on{background:var(--accent)}
+  .switch i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;display:block}
+  .switch.on i{transform:translateX(18px)}
+  .seg{display:flex;gap:5px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .seg button{border:none;background:transparent;color:var(--ink2);font-weight:700;font-size:12px;
+    padding:5px 10px;border-radius:7px;cursor:pointer;font-family:inherit}
+  .seg button.on{background:var(--accent);color:#fff}
+  .palbtn{width:100%;display:flex;align-items:center;justify-content:space-between;
+    background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 12px;
+    color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .palbtn .arw{font-size:11px;color:var(--ink2)}
+  #palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:9px}
+  .pcell{border:1.5px solid var(--line);background:var(--soft);color:var(--ink2);border-radius:8px;
+    height:34px;font-size:12px;font-weight:700;cursor:pointer;transition:.12s;font-family:inherit}
+  .pcell.done{background:var(--goodBg);border-color:var(--good);color:var(--good)}
+  .pcell.wrong{background:var(--badBg);border-color:var(--bad);color:var(--bad)}
+  .pcell.active{background:var(--accent);border-color:var(--accent);color:#fff;outline:2px solid var(--accent2);outline-offset:1px}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--ink2);margin:8px 0 0}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .dot{width:11px;height:11px;border-radius:3px;border:1.5px solid var(--line);background:var(--soft);display:inline-block}
+  .dot.d{background:var(--goodBg);border-color:var(--good)}
+  .dot.a{background:var(--accent);border-color:var(--accent)}
+  .dfoot{flex:0 0 auto;padding:9px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);font-size:10.5px;color:var(--ink2);text-align:center}
+
+  /* ---- Modals (Profile, Launcher, All Questions, Install) ---- */
+  .modal{position:fixed;inset:0;z-index:75;background:rgba(8,12,22,.6);
+    display:flex;align-items:center;justify-content:center;padding:14px}
+  .mbox{background:var(--card);border-radius:18px;width:100%;max-width:580px;max-height:88vh;
+    display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 48px rgba(0,0,0,.3)}
+  .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:13px 15px;border-bottom:1px solid var(--line)}
+  .mhead h3{margin:0;font-size:15px}
+  .mhead .x{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--soft);
+    color:var(--ink);font-size:17px;cursor:pointer}
+  .mbody{padding:14px 15px 18px;overflow-y:auto}
+  #allGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px}
+
+  .fgrp{margin-bottom:12px}
+  .fgrp label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+  .fgrp input,.fgrp select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--soft);color:var(--ink);font:inherit;font-size:14px}
+  .av-grid{display:flex;gap:8px;flex-wrap:wrap}
+  .av-btn{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);
+    font-size:21px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .av-btn.on{border-color:var(--accent);background:var(--accentSoft);transform:scale(1.06)}
+  .full-btn{width:100%;border:none;border-radius:12px;padding:13px;font-size:14.5px;font-weight:800;
+    background:var(--accent);color:#fff;cursor:pointer;font-family:inherit;margin-top:6px}
+
+  /* ---- Result & Explanations ---- */
+  .result{position:fixed;inset:0;z-index:65;background:var(--bg);overflow-y:auto;
+    padding:calc(12px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom))}
+  .result>*{max-width:920px;margin-left:auto;margin-right:auto}
+  .rcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .score{text-align:center}
+  .score .big{font-size:40px;font-weight:800;line-height:1.1;color:var(--accent2)}
+  .score .sub{font-size:12.5px;color:var(--ink2);margin-top:5px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 12px}
+  .kpi{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .kpi b{display:block;font-size:20px}
+  .kpi span{font-size:11px;color:var(--ink2)}
+  .kpi.g b{color:var(--good)}.kpi.r b{color:var(--bad)}.kpi.n b{color:var(--ink2)}
+  .rnav{display:flex;gap:9px}
+  .rnav button{flex:1;border-radius:11px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;
+    border:1px solid var(--line);background:var(--soft);color:var(--ink);font-family:inherit}
+  .rnav button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .rv{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;
+    padding:11px 12px;margin-top:9px;background:var(--card)}
+  .rv.ok{border-left-color:var(--good)}
+  .rv.no{border-left-color:var(--bad)}
+  .rvq{font-size:14px;font-weight:600;line-height:1.4;margin-bottom:6px}
+  .rvi{display:inline-block;min-width:26px;height:21px;border-radius:6px;background:var(--soft);
+    border:1px solid var(--line);color:var(--ink2);font-size:11px;font-weight:800;text-align:center;
+    line-height:21px;margin-right:7px;padding:0 4px}
+  .rvrow{font-size:13px;margin:3px 0;color:var(--ink)}
+  .rvrow b{color:var(--ink2);font-weight:600}
+  .yes{color:var(--good);font-weight:700}
+  .no{color:var(--bad);font-weight:700}
+  .rve{font-size:12.5px;color:var(--ink2);background:var(--soft);border-radius:8px;padding:7px 9px;margin-top:6px}
+  .phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .phead h2{flex:1;margin:0;font-size:16px}
+  .hide{display:none !important}
+
+  /* ---- Keyboard bar ---- */
+  .kbar{display:none;flex:0 0 auto;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+    padding:6px 10px;margin:0 0 2px;border-radius:10px;background:var(--accentSoft);color:var(--accent);
+    font-size:11px;font-weight:600;letter-spacing:.2px}
+  html.kbd .kbar{display:flex}
+  .kbar span{white-space:nowrap}
+  .kbar b{display:inline-block;min-width:16px;text-align:center;padding:1px 4px;margin-right:1px;
+    border-radius:5px;background:var(--card);border:1px solid var(--accent);font-size:10.5px;color:var(--accent)}
+  .opt .klbl{display:none;margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink2);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  html.kbd .opt .klbl{display:inline-block}
+
+  /* ---- Flashcards, Slides & Master Table (#aov) ---- */
+  .aov{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
+  .aov.on{display:flex}
+  .aov-top{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+  .aov-top .t{flex:1;font-size:15px;font-weight:800;min-width:120px}
+  .aov-close{width:34px;height:34px;flex:0 0 34px;border-radius:10px;border:1px solid var(--line);
+    background:var(--soft);color:var(--ink);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .aov-tabs{display:flex;gap:4px;background:var(--soft);padding:3px;border-radius:10px;border:1px solid var(--line)}
+  .aov-tabs button{border:none;background:transparent;color:var(--ink2);font:inherit;font-size:12px;font-weight:700;
+    padding:6px 10px;border-radius:8px;cursor:pointer}
+  .aov-tabs button.on{background:var(--accent);color:#fff}
+  .aov-subbar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;
+    background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .aov-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 12px 24px;display:flex;flex-direction:column;align-items:center}
+  .aov-pane{display:none;width:100%;max-width:760px;flex-direction:column;align-items:center;gap:14px}
+  .aov-pane.on{display:flex}
+
+  .fcard{width:100%;max-width:460px;perspective:1000px;cursor:pointer}
+  .fcard .inner{position:relative;width:100%;min-height:245px;transition:transform .48s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+  .fcard.flip .inner{transform:rotateY(180deg)}
+  .fcard .face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1.5px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow);padding:20px 18px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;gap:8px}
+  .fcard .face.back{transform:rotateY(180deg);background:var(--accentSoft);border-color:var(--accent)}
+  .fcard .lbl{font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--ink2)}
+  .fcard .big{font-size:21px;font-weight:800;line-height:1.3;color:var(--ink)}
+  .fcard .subtag{font-size:12.5px;font-weight:600;color:var(--accent2);background:var(--soft);padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+  .fcard .hint{font-size:11.5px;color:var(--ink2);margin-top:4px}
+  .drow{display:flex;flex-direction:column;gap:2px;margin:3px 0}
+  .dk{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--ink2);font-weight:800}
+  .dv{font-size:18px;font-weight:800;color:var(--accent);line-height:1.25}
+
+  .aov-nav{display:flex;align-items:center;gap:14px}
+  .aov-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;
+    padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .aov-nav .cnt{font-size:13px;font-weight:700;color:var(--ink2);min-width:64px;text-align:center}
+
+  .slide{width:100%;max-width:480px;min-height:245px;border-radius:18px;padding:24px 20px;color:#fff;
+    background:linear-gradient(135deg,#4338ca,#7c3aed);box-shadow:var(--shadow);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;cursor:pointer}
+  .slide .sl-sec{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+  .slide .sl-ch{font-size:22px;font-weight:800;line-height:1.3}
+  .slide .sl-rev{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:12px;
+    padding:10px 14px;width:100%;display:none;flex-direction:column;gap:4px}
+  .slide.show .sl-rev{display:flex}
+  .slide .sl-au{font-size:18px;font-weight:800}
+  .slide .sl-dt{font-size:13px;opacity:.95}
+  .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:460px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer;display:block}
+  .dots i.on{background:var(--accent);transform:scale(1.3)}
+
+  .tbl-wrap{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .tbl-search{width:100%;padding:10px 12px;border:none;border-bottom:1px solid var(--line);background:var(--soft);
+    color:var(--ink);font:inherit;font-size:13.5px;outline:none}
+  .tbl-scroll{overflow-x:auto}
+  .mtbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  .mtbl th,.mtbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .mtbl th{background:var(--soft);color:var(--ink2);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+  .mtbl tr:last-child td{border-bottom:none}
+  .mtbl .sec-row td{background:var(--accentSoft);color:var(--accent);font-weight:800;font-size:12px}
+
+  @media (max-width:460px){ .aov-tabs button{padding:5px 7px;font-size:11px} .aov-top .t{font-size:13.5px} }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Menu">&#9776;</button>
+    <button class="iconbtn" id="homeTopBtn" type="button" title="Home Dashboard">&#127968;</button>
+    <div class="tb-title">
+      <div class="t1" id="tbTitle">BSEB Class 12 &mdash; Writers &amp; Dates</div>
+      <div class="t2" id="tbSub">Home Dashboard &middot; 50 Chapters</div>
+      <div class="pbar" id="topProgWrap"><i id="topProg"></i></div>
+    </div>
+    <div class="timer-pill" id="timerPill">&#9201; <span id="timerTxt">15:00</span></div>
+    <button class="iconbtn" id="soundTopBtn" type="button" title="Sound On/Off">&#128266;</button>
+    <button class="iconbtn" id="topCardBtn" type="button" title="Flashcards &amp; Master Sheet">&#127183;</button>
+    <button class="tb-btn hide" id="resBtn" type="button">Result</button>
+  </div>
+
+  <!-- HOME DASHBOARD VIEW -->
+  <div class="home-view" id="homeView">
+    <div class="home-wrap">
+      <div class="profile-bar">
+        <div class="prof-left">
+          <div class="prof-av" id="profAv">&#127891;</div>
+          <div class="prof-meta">
+            <div class="prof-name" id="profName">नमस्ते, विद्यार्थी!</div>
+            <div class="prof-sub" id="profSub">BSEB Class 12 &middot; Target: 95%+</div>
+          </div>
+        </div>
+        <button class="prof-edit" id="editProfBtn" type="button">&#9998; Profile</button>
+      </div>
+
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-badge">&#10024; BSEB Class 12 &middot; Hindi + English Mastery</div>
+          <h1 class="hero-title">लेखक, पाठ, विधा और जन्म–निधन अभ्यास</h1>
+          <p class="hero-quote" id="heroQuote">“हर दिन थोड़ा अभ्यास आपको बोर्ड परीक्षा में पूरे अंक दिला सकता है।”</p>
+          <div class="hero-actions">
+            <button class="start-cta" id="startPracticeBtn" type="button">&#9654; Start Practice (अभ्यास शुरू करें)</button>
+            <button class="sec-cta" id="installAppBtn" type="button">&#128242; Install App</button>
+          </div>
+        </div>
+        <div class="hero-anim" aria-hidden="true">
+          <div class="orbit-ring"><div class="orbit-dot"></div></div>
+          <span class="spark s1">&#10022;</span>
+          <span class="spark s2">&#9733;</span>
+          <span class="spark s3">&#10022;</span>
+          <div class="float-book">
+            <svg width="74" height="74" viewBox="0 0 64 64" fill="none">
+              <rect x="10" y="10" width="44" height="44" rx="12" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
+              <path d="M20 22h11c2 0 3 1.2 3 3v20c0-1.5-1.2-2.5-3-2.5H20V22z" fill="#fff"/>
+              <path d="M44 22H33c-2 0-3 1.2-3 3v20c0-1.5 1.2-2.5 3-2.5h11V22z" fill="#e0e7ff"/>
+              <circle cx="46" cy="18" r="5" fill="#fde047"/>
+            </svg>
+            <span style="font-size:11px;font-weight:800;letter-spacing:.5px;opacity:.9">50 CHAPTERS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats4">
+        <div class="stat-card">
+          <div class="sk">Daily Streak</div>
+          <div class="sv" id="stStreak">0 &#128293;</div>
+          <div class="ss">Days active</div>
+        </div>
+        <div class="stat-card">
+          <div class="sk">Total XP</div>
+          <div class="sv" id="stXp">0 &#9889;</div>
+          <div class="ss">Board points</div>
+        </div>
+        <div class="stat-card">
+          <div class="sk">Accuracy</div>
+          <div class="sv" id="stAcc">0%</div>
+          <div class="ss" id="stAccSub">0 / 0 correct</div>
+        </div>
+        <div class="stat-card">
+          <div class="sk">Mistakes Bank</div>
+          <div class="sv" id="stWrong">0</div>
+          <div class="ss">Need revision</div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <button class="mode-card warn" id="homeMistakesBtn" type="button">
+          <div class="mode-ic">&#128260;</div>
+          <div class="mode-txt">
+            <b>Mistakes Revision (गलत प्रश्न)</b>
+            <span id="homeMistakesSub">अभी 0 गलत प्रश्न हैं — अभ्यास करते ही यहाँ दिखेंगे</span>
+          </div>
+        </button>
+        <button class="mode-card time" id="homeExamBtn" type="button">
+          <div class="mode-ic">&#9201;</div>
+          <div class="mode-txt">
+            <b>Timed Exam Mode (15 Min Test)</b>
+            <span>30 प्रश्नों का टाइमर वाला बोर्ड मॉक टेस्ट</span>
+          </div>
+        </button>
+        <button class="mode-card good" id="homeCardsBtn" type="button">
+          <div class="mode-ic">&#127183;</div>
+          <div class="mode-txt">
+            <b>Flashcards, Slides &amp; Table</b>
+            <span>सभी 50 पाठों की पूरी सूची, कार्ड और जन्म–निधन</span>
+          </div>
+        </button>
+        <button class="mode-card" id="homeQuickAllBtn" type="button">
+          <div class="mode-ic">&#127919;</div>
+          <div class="mode-txt">
+            <b>Quick 20 Mixed Quiz</b>
+            <span>हिंदी + English दोनों से 20 रैंडम प्रश्न अभी शुरू करें</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="mastery-card">
+        <h3>Section Progress (अभ्यास प्रगति)</h3>
+        <div id="masteryBars"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ STAGE VIEW -->
+  <div class="stage hide" id="stageView">
+    <div class="kbar" id="kbar">
+      <span><b>1</b><b>2</b><b>3</b><b>4</b> answer</span>
+      <span><b>&larr;</b><b>&rarr;</b> move</span>
+      <span><b>Enter</b> next</span>
+      <span><b>M</b> menu</span>
+      <span><b>H</b> home</span>
+      <span><b>C</b> cards/table</span>
+      <span><b>Q</b> all questions</span>
+      <span><b>R</b> result</span>
+      <span><b>E</b> explanation</span>
+      <span><b>T</b> theme</span>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead">
+        <span class="n" id="qLabel">QUESTION 1</span>
+        <span class="tag" id="qTag">Hindi &amp; English</span>
+      </div>
+      <div class="qbody" id="qbox"></div>
+    </div>
+    <div class="navrow">
+      <button id="prevBtn" type="button">&larr; Previous</button>
+      <button id="nextBtn" class="primary" type="button">Next &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="dhead">
+    <div class="dt">
+      <h3>Hindi &amp; English &middot; Writers &amp; Dates</h3>
+      <p>दिगंत भाग 2 (29) + Rainbow Part 2 (21) &middot; 50 पाठ</p>
+    </div>
+    <button class="iconbtn" id="closeDrawer" type="button" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="dbody">
+    <div class="sect">Section &mdash; tap to switch</div>
+    <div class="chlist" id="chList"></div>
+
+    <div class="sect">Question Type &mdash; filter</div>
+    <div class="setchips" id="typeChips">
+      <button type="button" data-qt="all" class="on">All</button>
+      <button type="button" data-qt="author">Writer / Poet</button>
+      <button type="button" data-qt="genre">Genre / विधा</button>
+      <button type="button" data-qt="dob">जन्म (DOB)</button>
+      <button type="button" data-qt="dod">निधन (Death)</button>
+    </div>
+
+    <div class="progwrap" style="margin-top:12px">
+      <div class="pt"><span>This practice set</span><span><b id="dDone">0</b> / <b id="dTotal">50</b> answered</span></div>
+      <div class="bar"><i id="dBar"></i></div>
+    </div>
+
+    <div class="sect">Practice Set &mdash; choose how many questions</div>
+    <div class="setchips" id="setChips">
+      <button type="button" data-n="10">10</button>
+      <button type="button" data-n="20">20</button>
+      <button type="button" data-n="30">30</button>
+      <button type="button" data-n="50">50</button>
+      <button type="button" data-n="100">100</button>
+      <button type="button" data-n="0" class="on">All</button>
+    </div>
+    <div class="custom">
+      <input type="number" id="customN" min="1" max="250" placeholder="Custom number">
+      <button type="button" id="startCustom">Start</button>
+    </div>
+
+    <div class="sect">Actions</div>
+    <div class="tiles">
+      <button class="tile accent" id="dHomeBtn" type="button">
+        <span class="ic">&#127968;</span><span>Home Dashboard</span><span class="sub">Stats, streak &amp; launcher</span>
+      </button>
+      <button class="tile" id="dResult" type="button">
+        <span class="ic">&#10003;</span><span>See My Result</span><span class="sub">Score + full review</span>
+      </button>
+      <button class="tile" id="authBtn" type="button">
+        <span class="ic">&#127183;</span><span>कार्ड / तालिका</span><span class="sub">Flashcards, Slides &amp; Table</span>
+      </button>
+      <button class="tile" id="explBtn" type="button">
+        <span class="ic">&#63;</span><span>Explanations</span><span class="sub">All answers, side panel</span>
+      </button>
+      <button class="tile" id="allBtn" type="button">
+        <span class="ic">&#9776;</span><span>All Questions</span><span class="sub">Jump to any number</span>
+      </button>
+      <button class="tile" id="jumpFirst" type="button">
+        <span class="ic">&#8594;</span><span>First Unanswered</span><span class="sub">Continue where you left</span>
+      </button>
+      <button class="tile" id="restartBtn" type="button">
+        <span class="ic">&#8635;</span><span>Restart</span><span class="sub">Reshuffle questions</span>
+      </button>
+      <button class="tile" id="dInstallBtn" type="button">
+        <span class="ic">&#128242;</span><span>Install App</span><span class="sub">Add to Home Screen</span>
+      </button>
+    </div>
+
+    <div class="sect">Appearance &amp; Audio</div>
+    <div class="row">
+      <div><div class="rl">Dark mode</div><div class="rs">Easy on the eyes at night</div></div>
+      <button class="switch" id="themeSw" type="button"><i></i></button>
+    </div>
+    <div class="row">
+      <div><div class="rl">Sound effects</div><div class="rs">Chime on correct / wrong answer</div></div>
+      <button class="switch on" id="soundSw" type="button"><i></i></button>
+    </div>
+    <div class="row">
+      <div><div class="rl">Text size</div><div class="rs">Question and options</div></div>
+      <div class="seg">
+        <button type="button" data-fs="1">A-</button>
+        <button type="button" data-fs="2">A</button>
+        <button type="button" data-fs="3">A+</button>
+      </div>
+    </div>
+    <div class="row">
+      <div><div class="rl">Laptop / keyboard mode</div><div class="rs">A B C D or 1-4 to answer, arrows to move</div></div>
+      <button class="switch" id="kbdSw" type="button"><i></i></button>
+    </div>
+
+    <div class="sect">Question Palette</div>
+    <button class="palbtn" id="palToggle" type="button">
+      <span id="palToggleTxt">Show question numbers</span><span class="arw" id="palArw">&#9660;</span>
+    </button>
+    <div id="palWrap" class="hide">
+      <div id="palette"></div>
+      <div class="legend">
+        <span><i class="dot"></i> Not answered</span>
+        <span><i class="dot d"></i> Answered</span>
+        <span><i class="dot a"></i> Current</span>
+      </div>
+    </div>
+  </div>
+  <div class="dfoot">Swipe from the left edge to open this panel</div>
+</aside>
+
+<!-- PROFILE MODAL -->
+<div class="modal hide" id="profileModal">
+  <div class="mbox">
+    <div class="mhead">
+      <h3>&#127891; Student Profile (अपना प्रोफ़ाइल बनाएँ)</h3>
+      <button class="x" id="closeProfModal" type="button">&times;</button>
+    </div>
+    <div class="mbody">
+      <div class="fgrp">
+        <label>Avatar चुनें</label>
+        <div class="av-grid" id="avGrid">
+          <button type="button" class="av-btn on" data-av="🎓">&#127891;</button>
+          <button type="button" class="av-btn" data-av="📚">&#128218;</button>
+          <button type="button" class="av-btn" data-av="🚀">&#128640;</button>
+          <button type="button" class="av-btn" data-av="🏆">&#127942;</button>
+          <button type="button" class="av-btn" data-av="✨">&#10024;</button>
+          <button type="button" class="av-btn" data-av="📖">&#128214;</button>
+        </div>
+      </div>
+      <div class="fgrp">
+        <label>आपका नाम (Student Name)</label>
+        <input type="text" id="inName" placeholder="जैसे: राहुल कुमार / Priya Kumari">
+      </div>
+      <div class="fgrp">
+        <label>स्कूल / कॉलेज का नाम (Optional)</label>
+        <input type="text" id="inSchool" placeholder="जैसे: +2 High School / Inter College">
+      </div>
+      <div class="fgrp">
+        <label>संकाय (Stream)</label>
+        <select id="inStream">
+          <option value="Science">Science (विज्ञान)</option>
+          <option value="Arts">Arts (कला)</option>
+          <option value="Commerce">Commerce (वाणिज्य)</option>
+        </select>
+      </div>
+      <div class="fgrp">
+        <label>बोर्ड परीक्षा लक्ष्य (Target %)</label>
+        <select id="inTarget">
+          <option value="95%+">95%+ (State Topper Goal)</option>
+          <option value="90%+">90%+ (Distinction)</option>
+          <option value="80%+">80%+ (First Division+)</option>
+        </select>
+      </div>
+      <button class="full-btn" id="saveProfBtn" type="button">Save Profile &amp; Continue &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- START PRACTICE LAUNCHER MODAL -->
+<div class="modal hide" id="launcherModal">
+  <div class="mbox">
+    <div class="mhead">
+      <h3>&#127919; क्या अभ्यास करना चाहते हैं? (Start Practice)</h3>
+      <button class="x" id="closeLauncher" type="button">&times;</button>
+    </div>
+    <div class="mbody">
+      <div class="fgrp">
+        <label>1. विषय और खंड चुनें (Section)</label>
+        <div class="setchips" id="lSecChips"></div>
+      </div>
+      <div class="fgrp">
+        <label>2. प्रश्न का प्रकार (Question Type)</label>
+        <div class="setchips" id="lTypeChips">
+          <button type="button" data-qt="all" class="on">All Types</button>
+          <button type="button" data-qt="author">Writer / Poet</button>
+          <button type="button" data-qt="genre">Genre / विधा</button>
+          <button type="button" data-qt="dob">जन्म (DOB)</button>
+          <button type="button" data-qt="dod">निधन (Death)</button>
+        </div>
+      </div>
+      <div class="fgrp">
+        <label>3. प्रैक्टिस मोड (Mode)</label>
+        <div class="setchips" id="lModeChips">
+          <button type="button" data-m="practice" class="on">Normal Practice</button>
+          <button type="button" data-m="mistakes">Mistakes Only (<span id="lMistakeCnt">0</span>)</button>
+          <button type="button" data-m="exam15">Timed Exam (15 Min)</button>
+          <button type="button" data-m="exam30">Timed Exam (30 Min)</button>
+        </div>
+      </div>
+      <div class="fgrp">
+        <label>4. प्रश्नों की संख्या (Questions)</label>
+        <div class="setchips" id="lCountChips">
+          <button type="button" data-n="10">10</button>
+          <button type="button" data-n="20" class="on">20</button>
+          <button type="button" data-n="30">30</button>
+          <button type="button" data-n="50">50</button>
+          <button type="button" data-n="100">100</button>
+          <button type="button" data-n="0">All</button>
+        </div>
+      </div>
+      <button class="full-btn" id="launchGoBtn" type="button">&#9654; Start Now (शुरू करें)</button>
+    </div>
+  </div>
+</div>
+
+<!-- INSTALL APP (PWA) MODAL -->
+<div class="modal hide" id="installModal">
+  <div class="mbox">
+    <div class="mhead">
+      <h3>&#128242; Install as Proper App (PWA)</h3>
+      <button class="x" id="closeInstall" type="button">&times;</button>
+    </div>
+    <div class="mbody">
+      <p style="margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--ink2)">
+        आप इसे बिना Play Store के सीधे अपने फोन या लैपटॉप की Home Screen पर एक असली ऐप की तरह इंस्टॉल कर सकते हैं:
+      </p>
+      <div id="nativeInstallWrap" class="hide" style="margin-bottom:12px">
+        <button class="full-btn" id="nativeInstallBtn" type="button">&#11015; Install App Now (One Tap)</button>
+      </div>
+      <div class="rv" style="margin-top:0">
+        <div class="rvq">Android (Chrome / Edge) में कैसे इंस्टॉल करें:</div>
+        <div class="rvrow">1. इस फाइल को Chrome में खोलें (या किसी भी फ्री होस्टिंग जैसे GitHub Pages / Netlify Drop पर अपलोड करें)।</div>
+        <div class="rvrow">2. ऊपर दाएँ कोने में <b>&#8942; (3 dots)</b> दबाएँ और <b>"Add to Home screen"</b> या <b>"Install app"</b> चुनें।</div>
+      </div>
+      <div class="rv">
+        <div class="rvq">Windows / Laptop (Chrome / Edge) में कैसे इंस्टॉल करें:</div>
+        <div class="rvrow">1. Address bar के दाएँ कोने में <b>Install (&#11015;)</b> आइकन दबाएँ, या <b>Menu &rarr; Save and share &rarr; Install page as app</b> चुनें।</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALL QUESTIONS MODAL -->
+<div class="modal hide" id="modal">
+  <div class="mbox">
+    <div class="mhead">
+      <h3>All Questions &mdash; tap a number to jump</h3>
+      <button class="x" id="closeAll" type="button">&times;</button>
+    </div>
+    <div class="mbody"><div id="allGrid"></div></div>
+  </div>
+</div>
+
+<!-- RESULT VIEW -->
+<div class="result hide" id="result">
+  <div class="rcard">
+    <div class="score">
+      <div class="big" id="scoreBig">0 / 0</div>
+      <div class="sub" id="scoreSub"></div>
+    </div>
+    <div class="grid3">
+      <div class="kpi g"><b id="kCorrect">0</b><span>Correct</span></div>
+      <div class="kpi r"><b id="kWrong">0</b><span>Incorrect</span></div>
+      <div class="kpi n"><b id="kUnans">0</b><span>Unanswered</span></div>
+    </div>
+    <div class="rnav">
+      <button id="backBtn" type="button">&larr; Back</button>
+      <button id="resHomeBtn" type="button">&#127968; Home</button>
+      <button id="againBtn" class="primary" type="button">New attempt</button>
+    </div>
+  </div>
+  <div id="review"></div>
+</div>
+
+<!-- EXPLANATIONS VIEW -->
+<div class="result hide" id="expl">
+  <div class="rcard">
+    <div class="phead">
+      <h2>Explanations &mdash; current set</h2>
+      <button class="iconbtn" id="closeExpl" type="button">&#10005;</button>
+    </div>
+    <div style="font-size:12px;color:var(--ink2)">
+      Every question of the current practice set with its correct answer and complete writer/date summary.
+    </div>
+  </div>
+  <div id="explList"></div>
+</div>
+
+<!-- FLASHCARDS, SLIDES & MASTER TABLE OVERLAY -->
+<div class="aov" id="aov">
+  <div class="aov-top">
+    <button class="aov-close" id="aovClose" type="button">&#10005;</button>
+    <div class="t">लेखक, पाठ एवं जन्म–निधन</div>
+    <div class="aov-tabs" id="aovTabs">
+      <button type="button" data-t="cards" class="on">कार्ड</button>
+      <button type="button" data-t="slides">स्लाइड</button>
+      <button type="button" data-t="dob">तिथि</button>
+      <button type="button" data-t="table">तालिका</button>
+    </div>
+  </div>
+  <div class="aov-subbar">
+    <div class="setchips" id="aovSubjChips">
+      <button type="button" data-s="all" class="on">All (50)</button>
+      <button type="button" data-s="hi">हिंदी (29)</button>
+      <button type="button" data-s="en">English (21)</button>
+    </div>
+  </div>
+  <div class="aov-body">
+    <div class="aov-pane on" id="paneCards">
+      <div class="fcard" id="fcard"><div class="inner">
+        <div class="face front">
+          <div class="lbl" id="fFrontLbl">CHAPTER</div>
+          <div class="big" id="fFront"></div>
+          <div class="subtag" id="fFrontSub"></div>
+          <div class="hint">Tap card to see writer &amp; dates</div>
+        </div>
+        <div class="face back">
+          <div class="lbl">WRITER / POET</div>
+          <div class="big" id="fBack"></div>
+          <div class="drow"><div class="dk">Born (जन्म)</div><div class="dv" id="fDob"></div></div>
+          <div class="drow"><div class="dk">Died (निधन)</div><div class="dv" id="fDod"></div></div>
+          <div class="hint">Tap to flip back</div>
+        </div>
+      </div></div>
+      <div class="aov-nav"><button id="fPrev" type="button">&larr;</button><span class="cnt" id="fCnt"></span><button id="fNext" type="button">&rarr;</button></div>
+    </div>
+
+    <div class="aov-pane" id="paneSlides">
+      <div class="slide" id="slide">
+        <div class="sl-sec" id="slSec"></div>
+        <div class="sl-ch" id="slCh"></div>
+        <div class="sl-rev">
+          <div class="sl-au" id="slAu"></div>
+          <div class="sl-dt" id="slGen"></div>
+          <div class="sl-dt" id="slDt"></div>
+        </div>
+        <div class="hint" style="color:rgba(255,255,255,.8);font-size:12px">Tap slide to reveal / hide details</div>
+      </div>
+      <div class="aov-nav"><button id="sPrev" type="button">&larr;</button><span class="cnt" id="sCnt"></span><button id="sNext" type="button">&rarr;</button></div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="aov-pane" id="paneDob">
+      <div class="fcard" id="dcard"><div class="inner">
+        <div class="face front">
+          <div class="lbl">WRITER / POET</div>
+          <div class="big" id="dFront"></div>
+          <div class="subtag" id="dFrontSub"></div>
+          <div class="hint">Tap to see birth &amp; death dates</div>
+        </div>
+        <div class="face back">
+          <div class="lbl">BIRTH &amp; DEATH</div>
+          <div class="drow"><div class="dk">Born (जन्म)</div><div class="dv" id="dDob"></div></div>
+          <div class="drow"><div class="dk">Died (निधन)</div><div class="dv" id="dDod"></div></div>
+          <div class="hint">Tap to go back</div>
+        </div>
+      </div></div>
+      <div class="aov-nav"><button id="dPrev" type="button">&larr;</button><span class="cnt" id="dCnt"></span><button id="dNext" type="button">&rarr;</button></div>
+    </div>
+
+    <div class="aov-pane" id="paneTable">
+      <div class="tbl-wrap">
+        <input class="tbl-search" id="tblSearch" type="text" placeholder="Search chapter, writer, genre, or year...">
+        <div class="tbl-scroll">
+          <table class="mtbl">
+            <thead><tr><th>#</th><th>Chapter / Poem</th><th>Writer / Poet</th><th>Genre / विधा</th><th>Born (DOB)</th><th>Died (Death)</th></tr></thead>
+            <tbody id="tblBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = [{"id": "hg01", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 1, "ch": "बातचीत", "au": "बालकृष्ण भट्ट", "gen": "ललित निबंध", "dob": "23 जून 1844", "dod": "20 जुलाई 1914"}, {"id": "hg02", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 2, "ch": "उसने कहा था", "au": "चंद्रधर शर्मा 'गुलेरी'", "gen": "कहानी", "dob": "7 जुलाई 1883", "dod": "12 सितंबर 1922"}, {"id": "hg03", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 3, "ch": "संपूर्ण क्रांति", "au": "जयप्रकाश नारायण", "gen": "भाषण", "dob": "11 अक्टूबर 1902", "dod": "8 अक्टूबर 1979"}, {"id": "hg04", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 4, "ch": "अर्धनारीश्वर", "au": "रामधारी सिंह 'दिनकर'", "gen": "निबंध", "dob": "23 सितंबर 1908", "dod": "24 अप्रैल 1974"}, {"id": "hg05", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 5, "ch": "रोज", "au": "सच्चिदानंद हीरानंद वात्स्यायन 'अज्ञेय'", "gen": "कहानी", "dob": "7 मार्च 1911", "dod": "4 अप्रैल 1987"}, {"id": "hg06", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 6, "ch": "एक लेख और एक पत्र", "au": "भगत सिंह", "gen": "लेख एवं पत्र", "dob": "28 सितंबर 1907", "dod": "23 मार्च 1931 (शहादत)"}, {"id": "hg07", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 7, "ch": "ओ सदानीरा", "au": "जगदीशचंद्र माथुर", "gen": "निबंध", "dob": "16 जुलाई 1917", "dod": "14 मई 1978"}, {"id": "hg08", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 8, "ch": "सिपाही की माँ", "au": "मोहन राकेश", "gen": "एकांकी", "dob": "8 जनवरी 1925", "dod": "3 दिसंबर 1972"}, {"id": "hg09", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 9, "ch": "प्रगीत और समाज", "au": "नामवर सिंह", "gen": "आलोचनात्मक निबंध", "dob": "28 जुलाई 1927", "dod": "19 फरवरी 2019"}, {"id": "hg10", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 10, "ch": "जूठन", "au": "ओमप्रकाश वाल्मीकि", "gen": "दलित आत्मकथा", "dob": "30 जून 1950", "dod": "17 नवंबर 2013"}, {"id": "hg11", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 11, "ch": "हँसते हुए मेरा अकेलापन", "au": "मलयज (भरतजी श्रीवास्तव)", "gen": "डायरी", "dob": "सन् 1935", "dod": "26 अप्रैल 1982"}, {"id": "hg12", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 12, "ch": "तिरिछ", "au": "उदय प्रकाश", "gen": "कहानी", "dob": "1 जनवरी 1952", "dod": "जीवित (समकालीन)"}, {"id": "hg13", "subj": "hi", "sec": "hi_gadya", "secName": "हिंदी गद्य खंड", "no": 13, "ch": "शिक्षा", "au": "जे. कृष्णमूर्ति", "gen": "संभाषण", "dob": "12 मई 1895", "dod": "17 फरवरी 1986"}, {"id": "hp01", "subj": "hi", "sec": "hi_prat", "secName": "हिंदी प्रतिपूर्ति", "no": 1, "ch": "रस्सी का टुकड़ा", "au": "गाइ-डि मोपासाँ (फ्रांस)", "gen": "कहानी", "dob": "5 अगस्त 1850", "dod": "6 जुलाई 1893"}, {"id": "hp02", "subj": "hi", "sec": "hi_prat", "secName": "हिंदी प्रतिपूर्ति", "no": 2, "ch": "क्लर्क की मौत", "au": "अंतोन चेखव (रूस)", "gen": "कहानी", "dob": "29 जनवरी 1860", "dod": "15 जुलाई 1904"}, {"id": "hp03", "subj": "hi", "sec": "hi_prat", "secName": "हिंदी प्रतिपूर्ति", "no": 3, "ch": "पेशगी", "au": "हेनरी लोपेज (कांगो)", "gen": "कहानी", "dob": "12 सितंबर 1937", "dod": "2 नवंबर 2023"}, {"id": "hpa01", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 1, "ch": "कड़बक", "au": "मलिक मुहम्मद जायसी", "gen": "भक्तिकाल (सूफी)", "dob": "अनुमानतः 1492 ई.", "dod": "अनुमानतः 1548 ई."}, {"id": "hpa02", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 2, "ch": "पद (सूरदास)", "au": "सूरदास", "gen": "भक्तिकाल (कृष्ण)", "dob": "अनुमानतः 1478 ई.", "dod": "1583 ई."}, {"id": "hpa03", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 3, "ch": "पद (तुलसीदास)", "au": "तुलसीदास", "gen": "भक्तिकाल (राम)", "dob": "1543 ई.", "dod": "1623 ई."}, {"id": "hpa04", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 4, "ch": "छप्पय", "au": "नाभादास", "gen": "भक्तिकाल (छप्पय)", "dob": "अनुमानतः 1570 ई.", "dod": "अज्ञात (~1600 ई. तक)"}, {"id": "hpa05", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 5, "ch": "कवित्त", "au": "भूषण", "gen": "रीतिकाल (वीर रस)", "dob": "अनुमानतः 1613 ई.", "dod": "अनुमानतः 1715 ई."}, {"id": "hpa06", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 6, "ch": "तुमुल कोलाहल कलह में", "au": "जयशंकर प्रसाद", "gen": "छायावाद (काव्य)", "dob": "30 जनवरी 1889", "dod": "15 नवंबर 1937"}, {"id": "hpa07", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 7, "ch": "पुत्र वियोग", "au": "सुभद्रा कुमारी चौहान", "gen": "शोकगीत", "dob": "16 अगस्त 1904", "dod": "15 फरवरी 1948"}, {"id": "hpa08", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 8, "ch": "उषा", "au": "शमशेर बहादुर सिंह", "gen": "प्रयोगवाद / नई कविता", "dob": "13 जनवरी 1911", "dod": "12 मई 1993"}, {"id": "hpa09", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 9, "ch": "जन-जन का चेहरा एक", "au": "गजानन माधव मुक्तिबोध", "gen": "प्रगतिशील / नई कविता", "dob": "13 नवंबर 1917", "dod": "11 सितंबर 1964"}, {"id": "hpa10", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 10, "ch": "अधिनायक", "au": "रघुवीर सहाय", "gen": "नई कविता (व्यंग्य)", "dob": "9 दिसंबर 1929", "dod": "30 दिसंबर 1990"}, {"id": "hpa11", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 11, "ch": "प्यारे नन्हे बेटे को", "au": "विनोद कुमार शुक्ल", "gen": "समकालीन कविता", "dob": "1 जनवरी 1937", "dod": "23 दिसंबर 2025"}, {"id": "hpa12", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 12, "ch": "हार-जीत", "au": "अशोक वाजपेयी", "gen": "गद्य कविता", "dob": "16 जनवरी 1941", "dod": "जीवित (समकालीन)"}, {"id": "hpa13", "subj": "hi", "sec": "hi_padya", "secName": "हिंदी पद्य खंड", "no": 13, "ch": "गाँव का घर", "au": "ज्ञानेंद्रपति", "gen": "समकालीन कविता", "dob": "1 जनवरी 1950", "dod": "जीवित (समकालीन)"}, {"id": "ep01", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 1, "ch": "Indian Civilisation and Culture", "au": "Mahatma Gandhi", "gen": "Essay", "dob": "2 Oct 1869", "dod": "30 Jan 1948"}, {"id": "ep02", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 2, "ch": "Bharat Is My Home", "au": "Dr. Zakir Hussain", "gen": "Speech", "dob": "8 Feb 1897", "dod": "3 May 1969"}, {"id": "ep03", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 3, "ch": "A Pinch of Snuff", "au": "Manohar Malgonkar", "gen": "Short Story", "dob": "12 Jul 1913", "dod": "14 Jun 2010"}, {"id": "ep04", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 4, "ch": "I Have a Dream", "au": "Martin Luther King Jr.", "gen": "Speech", "dob": "15 Jan 1929", "dod": "4 Apr 1968"}, {"id": "ep05", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 5, "ch": "Ideas That Have Helped Mankind", "au": "Bertrand Russell", "gen": "Essay", "dob": "18 May 1872", "dod": "2 Feb 1970"}, {"id": "ep06", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 6, "ch": "The Artist", "au": "Shiga Naoya", "gen": "Short Story", "dob": "20 Feb 1883", "dod": "21 Oct 1971"}, {"id": "ep07", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 7, "ch": "A Child Is Born", "au": "Germaine Greer", "gen": "Essay", "dob": "29 Jan 1939", "dod": "Living"}, {"id": "ep08", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 8, "ch": "How Free Is The Press", "au": "Dorothy L. Sayers", "gen": "Essay", "dob": "13 Jun 1893", "dod": "17 Dec 1957"}, {"id": "ep09", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 9, "ch": "The Earth", "au": "H. E. Bates", "gen": "Short Story", "dob": "16 May 1905", "dod": "29 Jan 1974"}, {"id": "ep10", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 10, "ch": "India Through a Traveller's Eyes", "au": "Pearl S. Buck", "gen": "Travelogue / Essay", "dob": "26 Jun 1892", "dod": "6 Mar 1973"}, {"id": "ep11", "subj": "en", "sec": "en_prose", "secName": "English Prose", "no": 11, "ch": "A Marriage Proposal", "au": "Anton Chekhov", "gen": "One-Act Comedy", "dob": "29 Jan 1860", "dod": "15 Jul 1904"}, {"id": "epo01", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 1, "ch": "Sweetest Love, I Do Not Goe", "au": "John Donne", "gen": "Metaphysical Lyric", "dob": "1572", "dod": "31 Mar 1631"}, {"id": "epo02", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 2, "ch": "Song of Myself", "au": "Walt Whitman", "gen": "Free Verse Lyric", "dob": "31 May 1819", "dod": "26 Mar 1892"}, {"id": "epo03", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 3, "ch": "Now the Leaves Are Falling Fast", "au": "W. H. Auden", "gen": "Modernist Lyric", "dob": "21 Feb 1907", "dod": "29 Sep 1973"}, {"id": "epo04", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 4, "ch": "Ode to Autumn", "au": "John Keats", "gen": "Romantic Ode", "dob": "31 Oct 1795", "dod": "23 Feb 1821"}, {"id": "epo05", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 5, "ch": "An Epitaph", "au": "Walter de la Mare", "gen": "Elegiac Lyric", "dob": "25 Apr 1873", "dod": "22 Jun 1956"}, {"id": "epo06", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 6, "ch": "The Soldier", "au": "Rupert Brooke", "gen": "War Sonnet", "dob": "3 Aug 1887", "dod": "23 Apr 1915"}, {"id": "epo07", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 7, "ch": "Macavity: The Mystery Cat", "au": "T. S. Eliot", "gen": "Light Verse", "dob": "26 Sep 1888", "dod": "4 Jan 1965"}, {"id": "epo08", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 8, "ch": "Fire-Hymn", "au": "Keki N. Daruwalla", "gen": "Free Verse Lyric", "dob": "24 Jan 1937", "dod": "26 Sep 2024"}, {"id": "epo09", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 9, "ch": "Snake", "au": "D. H. Lawrence", "gen": "Narrative Free Verse", "dob": "11 Sep 1885", "dod": "2 Mar 1930"}, {"id": "epo10", "subj": "en", "sec": "en_poetry", "secName": "English Poetry", "no": 10, "ch": "My Grandmother's House", "au": "Kamala Das", "gen": "Confessional Lyric", "dob": "31 Mar 1934", "dod": "31 May 2009"}];
+
+  // Dynamic PWA Manifest via Blob URL (enables Home Screen install when hosted on HTTPS/localhost)
+  try {
+    var iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#4338ca"/><text x="96" y="122" font-size="96" text-anchor="middle" fill="#ffffff">📚</text></svg>';
+    var iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+    var manifest = {
+      name: "BSEB Class 12 Writers & Dates",
+      short_name: "BSEB 12 Writers",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#eef1f7",
+      theme_color: "#4338ca",
+      icons: [{src: iconUrl, sizes: "192x192", type: "image/svg+xml"}]
+    };
+    var mBlob = new Blob([JSON.stringify(manifest)], {type: "application/manifest+json"});
+    var link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = URL.createObjectURL(mBlob);
+    document.head.appendChild(link);
+  } catch(e){}
+
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    $("nativeInstallWrap").classList.remove("hide");
+  });
+
+  var SECTIONS = [
+    {id:"all", name:"All Combined (Hindi + English)", count:50},
+    {id:"hi_all", name:"हिंदी — सभी (गद्य + प्रतिपूर्ति + पद्य)", count:29},
+    {id:"hi_gadya", name:"हिंदी — गद्य खंड (1–13)", count:13},
+    {id:"hi_prat", name:"हिंदी — प्रतिपूर्ति (1–3)", count:3},
+    {id:"hi_padya", name:"हिंदी — पद्य खंड (1–13)", count:13},
+    {id:"en_all", name:"English — All (Prose + Poetry)", count:21},
+    {id:"en_prose", name:"English — Prose Section (1–11)", count:11},
+    {id:"en_poetry", name:"English — Poetry Section (1–10)", count:10}
+  ];
+
+  var QUOTES = [
+    "“हर दिन थोड़ा अभ्यास आपको बोर्ड परीक्षा में पूरे अंक दिला सकता है।”",
+    "“लेखक, विधा और जन्म–निधन याद हों तो ऑब्जेक्टिव के आधे अंक पक्के समझिए!”",
+    "“गलतियों से सीखकर दोबारा अभ्यास करना ही टॉपर बनने का सबसे तेज़ तरीका है।”",
+    "“Consistency beats intensity — रोज़ 20 प्रश्न हल करें और अपनी स्ट्रिक बढ़ाएँ!”"
+  ];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function savePref(k, v){ try{ localStorage.setItem("bseb_app_" + k, typeof v === "string" ? v : JSON.stringify(v)); }catch(e){} }
+  function loadPref(k, def){
+    try{
+      var v = localStorage.getItem("bseb_app_" + k);
+      if (v === null) return def;
+      return v;
+    }catch(e){ return def; }
+  }
+  function loadJson(k, def){
+    try{
+      var v = localStorage.getItem("bseb_app_" + k);
+      return v ? JSON.parse(v) : def;
+    }catch(e){ return def; }
+  }
+
+  // Web Audio Sound Effects (zero external files)
+  var soundOn = loadPref("sound", "1") !== "0";
+  var audioCtx = null;
+  function playTone(type){
+    if (!soundOn) return;
+    try{
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      if (type === "good"){
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now); osc.stop(now + 0.24);
+      } else if (type === "bad"){
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.22);
+      } else if (type === "win"){
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.1);
+        osc.frequency.setValueAtTime(783.99, now + 0.2);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.start(now); osc.stop(now + 0.45);
+      }
+    }catch(e){}
+  }
+
+  // Build 250-question bank
+  function pickDistractors(pool, correctVal, field, n){
+    var seen = {}; seen[correctVal] = true;
+    var candidates = [];
+    var sh = shuffle(pool);
+    for (var i=0;i<sh.length;i++){
+      var v = sh[i][field];
+      if (!seen[v]){ seen[v] = true; candidates.push(v); }
+      if (candidates.length >= n) break;
+    }
+    if (candidates.length < n){
+      var allSh = shuffle(DATA);
+      for (var k=0;k<allSh.length;k++){
+        var v2 = allSh[k][field];
+        if (!seen[v2]){ seen[v2] = true; candidates.push(v2); }
+        if (candidates.length >= n) break;
+      }
+    }
+    return candidates;
+  }
+
+  function buildQuestionsForEntry(e){
+    var sameSubj = DATA.filter(function(x){ return x.subj === e.subj; });
+    var sameSec = DATA.filter(function(x){ return x.sec === e.sec; });
+    var distPool = sameSec.length >= 6 ? sameSec : sameSubj;
+    var exp = e.ch + " — " + e.au + " (" + e.gen + ") | जन्म: " + e.dob + " | निधन: " + e.dod;
+    var qs = [];
+    if (e.subj === "hi"){
+      var role = e.sec === "hi_padya" ? "कवि" : "लेखक";
+      qs.push({id:e.id+"_au1",sec:e.sec,subj:e.subj,qt:"author",tag:e.secName,q:"‘"+e.ch+"’ पाठ के "+role+" कौन हैं?",ans:e.au,opts:[e.au].concat(pickDistractors(distPool,e.au,"au",3)),exp:exp});
+      qs.push({id:e.id+"_au2",sec:e.sec,subj:e.subj,qt:"author",tag:e.secName,q:"निम्नलिखित में से कौन-सी रचना "+e.au+" की है?",ans:e.ch,opts:[e.ch].concat(pickDistractors(distPool,e.ch,"ch",3)),exp:exp});
+      qs.push({id:e.id+"_gen",sec:e.sec,subj:e.subj,qt:"genre",tag:e.secName,q:"‘"+e.ch+"’ ("+e.au+") किस विधा / धारा की रचना है?",ans:e.gen,opts:[e.gen].concat(pickDistractors(sameSubj,e.gen,"gen",3)),exp:exp});
+      qs.push({id:e.id+"_dob",sec:e.sec,subj:e.subj,qt:"dob",tag:e.secName,q:e.au+" (‘"+e.ch+"’) का जन्म कब हुआ था?",ans:e.dob,opts:[e.dob].concat(pickDistractors(sameSubj,e.dob,"dob",3)),exp:exp});
+      qs.push({id:e.id+"_dod",sec:e.sec,subj:e.subj,qt:"dod",tag:e.secName,q:e.au+" (‘"+e.ch+"’) का निधन कब हुआ था?",ans:e.dod,opts:[e.dod].concat(pickDistractors(sameSubj,e.dod,"dod",3)),exp:exp});
+    } else {
+      var roleEn = e.sec === "en_poetry" ? "poet" : "author";
+      var itemEn = e.sec === "en_poetry" ? "poem" : "chapter";
+      qs.push({id:e.id+"_au1",sec:e.sec,subj:e.subj,qt:"author",tag:e.secName,q:"Who is the "+roleEn+" of ‘"+e.ch+"’?",ans:e.au,opts:[e.au].concat(pickDistractors(distPool,e.au,"au",3)),exp:exp});
+      qs.push({id:e.id+"_au2",sec:e.sec,subj:e.subj,qt:"author",tag:e.secName,q:"Which of the following "+itemEn+"s is written by "+e.au+"?",ans:e.ch,opts:[e.ch].concat(pickDistractors(distPool,e.ch,"ch",3)),exp:exp});
+      qs.push({id:e.id+"_gen",sec:e.sec,subj:e.subj,qt:"genre",tag:e.secName,q:"What is the genre / form of ‘"+e.ch+"’ by "+e.au+"?",ans:e.gen,opts:[e.gen].concat(pickDistractors(sameSubj,e.gen,"gen",3)),exp:exp});
+      qs.push({id:e.id+"_dob",sec:e.sec,subj:e.subj,qt:"dob",tag:e.secName,q:"When was "+e.au+" (‘"+e.ch+"’) born?",ans:e.dob,opts:[e.dob].concat(pickDistractors(sameSubj,e.dob,"dob",3)),exp:exp});
+      qs.push({id:e.id+"_dod",sec:e.sec,subj:e.subj,qt:"dod",tag:e.secName,q:"When did "+e.au+" (‘"+e.ch+"’) die?",ans:e.dod,opts:[e.dod].concat(pickDistractors(sameSubj,e.dod,"dod",3)),exp:exp});
+    }
+    return qs;
+  }
+
+  var ALL_QS = [];
+  var Q_MAP = {};
+  for (var i=0;i<DATA.length;i++){
+    var list = buildQuestionsForEntry(DATA[i]);
+    ALL_QS = ALL_QS.concat(list);
+    for (var j=0;j<list.length;j++) Q_MAP[list[j].id] = list[j];
+  }
+
+  // Persistent Stats, Profile & Mistakes Bank
+  var stats = loadJson("stats", {
+    xp: 0, totalAns: 0, totalOk: 0, streak: 0, lastDay: "",
+    mistakes: [], // array of qids
+    secDone: {}   // sec -> {doneIds: []}
+  });
+  if (!Array.isArray(stats.mistakes)) stats.mistakes = [];
+  if (!stats.secDone) stats.secDone = {};
+
+  var profile = loadJson("profile", null);
+
+  function saveStats(){ savePref("stats", stats); }
+  function recordAnswerStats(q, isOk){
+    var today = new Date().toISOString().slice(0,10);
+    if (stats.lastDay !== today){
+      var yest = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+      stats.streak = (stats.lastDay === yest) ? (stats.streak + 1) : 1;
+      stats.lastDay = today;
+    }
+    stats.totalAns++;
+    if (isOk){
+      stats.totalOk++;
+      stats.xp += 10;
+      stats.mistakes = stats.mistakes.filter(function(id){ return id !== q.id; });
+    } else {
+      stats.xp += 2;
+      if (stats.mistakes.indexOf(q.id) === -1) stats.mistakes.push(q.id);
+    }
+    if (!stats.secDone[q.sec]) stats.secDone[q.sec] = [];
+    if (stats.secDone[q.sec].indexOf(q.id) === -1) stats.secDone[q.sec].push(q.id);
+    saveStats();
+  }
+
+  // App Quiz State
+  var state = {
+    view: "home", // "home" | "quiz"
+    sec: "all",
+    qt: "all",
+    mode: "practice", // "practice" | "mistakes" | "exam15" | "exam30"
+    limit: 20,
+    pool: [],
+    idx: 0,
+    ans: {},
+    showExp: {},
+    examSubmitted: false,
+    timerSec: 0,
+    timerHandle: null
+  };
+
+  function stopTimer(){
+    if (state.timerHandle){ clearInterval(state.timerHandle); state.timerHandle = null; }
+    $("timerPill").classList.remove("on");
+  }
+  function startTimer(mins){
+    stopTimer();
+    state.timerSec = mins * 60;
+    $("timerPill").classList.add("on");
+    updateTimerUi();
+    state.timerHandle = setInterval(function(){
+      state.timerSec--;
+      updateTimerUi();
+      if (state.timerSec <= 0){
+        stopTimer();
+        submitExamAndOpenResult();
+      }
+    }, 1000);
+  }
+  function updateTimerUi(){
+    var m = Math.floor(Math.max(0, state.timerSec) / 60);
+    var s = Math.max(0, state.timerSec) % 60;
+    $("timerTxt").textContent = (m<10?"0":"")+m + ":" + (s<10?"0":"")+s;
+  }
+
+  function showHome(){
+    stopTimer();
+    state.view = "home";
+    $("homeView").classList.remove("hide");
+    $("stageView").classList.add("hide");
+    $("resBtn").classList.add("hide");
+    $("topProgWrap").classList.add("hide");
+    $("tbTitle").textContent = "BSEB Class 12 — Writers & Dates";
+    $("tbSub").textContent = "Home Dashboard · 50 Chapters";
+    renderHomeStats();
+  }
+
+  function showQuiz(){
+    state.view = "quiz";
+    $("homeView").classList.add("hide");
+    $("stageView").classList.remove("hide");
+    $("resBtn").classList.remove("hide");
+    $("topProgWrap").classList.remove("hide");
+    $("tbTitle").textContent = state.mode.indexOf("exam") === 0 ? "Timed Exam Mode" : (state.mode === "mistakes" ? "Mistakes Revision" : "Practice Mode");
+    renderAll();
+  }
+
+  function renderProfileBar(){
+    if (!profile){
+      $("profAv").textContent = "🎓";
+      $("profName").textContent = "नमस्ते, विद्यार्थी!";
+      $("profSub").textContent = "अपना प्रोफ़ाइल सेट करें · Tap Profile";
+    } else {
+      $("profAv").textContent = profile.av || "🎓";
+      $("profName").textContent = "नमस्ते, " + profile.name + "!";
+      var parts = [];
+      if (profile.stream) parts.push(profile.stream);
+      if (profile.school) parts.push(profile.school);
+      if (profile.target) parts.push("Target: " + profile.target);
+      $("profSub").textContent = parts.join(" · ");
+    }
+  }
+
+  function renderHomeStats(){
+    renderProfileBar();
+    $("heroQuote").textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+    $("stStreak").textContent = stats.streak + " 🔥";
+    $("stXp").textContent = stats.xp + " ⚡";
+    var acc = stats.totalAns ? Math.round((stats.totalOk / stats.totalAns) * 100) : 0;
+    $("stAcc").textContent = acc + "%";
+    $("stAccSub").textContent = stats.totalOk + " / " + stats.totalAns + " correct";
+    $("stWrong").textContent = stats.mistakes.length;
+    $("lMistakeCnt").textContent = stats.mistakes.length;
+    $("homeMistakesSub").textContent = stats.mistakes.length
+      ? stats.mistakes.length + " गलत प्रश्न रिवीजन के लिए तैयार हैं"
+      : "अभी 0 गलत प्रश्न हैं — अभ्यास करते ही यहाँ दिखेंगे";
+
+    var secList = [
+      {id:"hi_gadya", name:"हिंदी गद्य खंड (13)", total:13*5},
+      {id:"hi_prat", name:"हिंदी प्रतिपूर्ति (3)", total:3*5},
+      {id:"hi_padya", name:"हिंदी पद्य खंड (13)", total:13*5},
+      {id:"en_prose", name:"English Prose (11)", total:11*5},
+      {id:"en_poetry", name:"English Poetry (10)", total:10*5}
+    ];
+    var mh = "";
+    for (var i=0;i<secList.length;i++){
+      var s = secList[i];
+      var done = (stats.secDone[s.id] || []).length;
+      var pct = Math.min(100, Math.round((done / s.total) * 100));
+      mh += '<div class="m-row"><div class="m-top"><span>' + esc(s.name) + '</span><span>' + done + ' / ' + s.total + ' (' + pct + '%)</span></div>' +
+            '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+    }
+    $("masteryBars").innerHTML = mh;
+  }
+
+  function getFilteredBase(){
+    if (state.mode === "mistakes"){
+      var arr = [];
+      for (var i=0;i<stats.mistakes.length;i++){
+        var q = Q_MAP[stats.mistakes[i]];
+        if (q) arr.push(q);
+      }
+      return arr;
+    }
+    return ALL_QS.filter(function(q){
+      if (state.sec === "hi_all" && q.subj !== "hi") return false;
+      if (state.sec === "en_all" && q.subj !== "en") return false;
+      if (state.sec !== "all" && state.sec !== "hi_all" && state.sec !== "en_all" && q.sec !== state.sec) return false;
+      if (state.qt !== "all" && q.qt !== state.qt) return false;
+      return true;
+    });
+  }
+
+  function rebuildPool(){
+    var base = shuffle(getFilteredBase()).map(function(q){
+      return {id:q.id,sec:q.sec,subj:q.subj,qt:q.qt,tag:q.tag,q:q.q,ans:q.ans,opts:shuffle(q.opts),exp:q.exp};
+    });
+    if (state.limit > 0 && state.limit < base.length) base = base.slice(0, state.limit);
+    state.pool = base;
+    state.idx = 0;
+    state.ans = {};
+    state.showExp = {};
+    state.examSubmitted = false;
+    stopTimer();
+    if (state.mode === "exam15") startTimer(15);
+    else if (state.mode === "exam30") startTimer(30);
+    showQuiz();
+  }
+
+  function renderChapters(){
+    var h = "";
+    for (var i=0;i<SECTIONS.length;i++){
+      var s = SECTIONS[i];
+      h += '<button class="chitem' + (state.sec === s.id ? ' on' : '') + '" data-sec="' + s.id + '" type="button">' +
+           '<span class="num">' + s.count + '</span>' +
+           '<span class="nm">' + esc(s.name) + '</span>' +
+           '<span class="st">' + (state.sec === s.id ? 'Active' : '') + '</span>' +
+           '</button>';
+    }
+    $("chList").innerHTML = h;
+    var btns = $("chList").querySelectorAll(".chitem");
+    for (var j=0;j<btns.length;j++){
+      btns[j].addEventListener("click", function(){
+        state.sec = this.getAttribute("data-sec");
+        state.mode = "practice";
+        closeDrawer();
+        rebuildPool();
+      });
+    }
+  }
+
+  function renderQuestion(){
+    var total = state.pool.length;
+    if (!total){
+      $("qLabel").textContent = "NO QUESTIONS";
+      $("qTag").textContent = "";
+      $("qbox").innerHTML = '<div style="text-align:center;padding:34px 12px;color:var(--ink2)">' +
+        (state.mode === "mistakes" ? "कोई गलत प्रश्न बाकी नहीं है! 🎉" : "No questions match this filter.") + '</div>';
+      $("prevBtn").disabled = true;
+      $("nextBtn").disabled = true;
+      return;
+    }
+    var q = state.pool[state.idx];
+    var chosen = state.ans[q.id];
+    var isExam = state.mode.indexOf("exam") === 0 && !state.examSubmitted;
+    var answered = chosen !== undefined;
+    var lockOpts = isExam ? false : answered;
+    var letters = ["A","B","C","D"];
+
+    $("qLabel").textContent = "QUESTION " + (state.idx + 1) + " OF " + total;
+    $("qTag").textContent = q.tag;
+
+    var html = '<div class="qtext">' + esc(q.q) + '</div><div class="opts">';
+    for (var i=0;i<q.opts.length;i++){
+      var o = q.opts[i];
+      var cls = "opt";
+      if (isExam){
+        if (o === chosen) cls += " picked";
+      } else if (answered){
+        if (o === q.ans) cls += " correct";
+        else if (o === chosen) cls += " wrong";
+      }
+      html += '<button class="' + cls + '" data-opt="' + i + '" type="button"' + (lockOpts ? ' disabled' : '') + '>' +
+              '<span class="lbl">' + letters[i] + '</span>' +
+              '<span>' + esc(o) + '</span>' +
+              '<span class="klbl">' + (i+1) + '</span>' +
+              '</button>';
+    }
+    html += '</div>';
+
+    if (!isExam && answered){
+      var ok = chosen === q.ans;
+      html += '<div class="fb ' + (ok ? 'good' : 'bad') + '">' +
+              '<strong>' + (ok ? 'सही उत्तर / Correct!' : 'गलत उत्तर / Incorrect') + '</strong>' +
+              (ok ? esc(q.ans) : 'सही उत्तर: <b>' + esc(q.ans) + '</b>') +
+              '</div>';
+    }
+    if (!isExam){
+      html += '<div class="solrow"><button class="chip" id="toggleExpBtn" type="button">' +
+              (state.showExp[q.id] ? 'Hide Explanation' : 'Show Explanation') + '</button></div>';
+      if (state.showExp[q.id]){
+        html += '<div class="rve" style="margin-top:8px">' + esc(q.exp) + '</div>';
+      }
+    }
+
+    $("qbox").innerHTML = html;
+    $("qbox").scrollTop = 0;
+
+    var optBtns = $("qbox").querySelectorAll(".opt");
+    for (var j=0;j<optBtns.length;j++){
+      optBtns[j].addEventListener("click", function(){
+        chooseOption(+this.getAttribute("data-opt"));
+      });
+    }
+    var expBtn = $("toggleExpBtn");
+    if (expBtn){
+      expBtn.addEventListener("click", function(){
+        state.showExp[q.id] = !state.showExp[q.id];
+        renderQuestion();
+      });
+    }
+
+    $("prevBtn").disabled = state.idx <= 0;
+    $("nextBtn").textContent = state.idx >= total - 1 ? (isExam ? "Submit Exam →" : "See Result →") : "Next →";
+    $("nextBtn").disabled = false;
+  }
+
+  function chooseOption(oi){
+    var q = state.pool[state.idx];
+    if (!q) return;
+    var isExam = state.mode.indexOf("exam") === 0 && !state.examSubmitted;
+    if (!isExam && state.ans[q.id] !== undefined) return;
+    var picked = q.opts[oi];
+    state.ans[q.id] = picked;
+    if (!isExam){
+      var ok = picked === q.ans;
+      playTone(ok ? "good" : "bad");
+      recordAnswerStats(q, ok);
+    }
+    renderAll();
+  }
+
+  function submitExamAndOpenResult(){
+    if (!state.examSubmitted){
+      state.examSubmitted = true;
+      stopTimer();
+      for (var i=0;i<state.pool.length;i++){
+        var q = state.pool[i];
+        if (state.ans[q.id] !== undefined){
+          recordAnswerStats(q, state.ans[q.id] === q.ans);
+        }
+      }
+    }
+    openResult();
+  }
+
+  function renderProgress(){
+    var total = state.pool.length;
+    var done = 0;
+    for (var i=0;i<total;i++) if (state.ans[state.pool[i].id] !== undefined) done++;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    $("tbSub").textContent = "Question " + (total ? state.idx + 1 : 0) + " of " + total + " · " + done + " answered";
+    $("topProg").style.width = pct + "%";
+    $("dDone").textContent = done;
+    $("dTotal").textContent = total;
+    $("dBar").style.width = pct + "%";
+
+    var isExam = state.mode.indexOf("exam") === 0 && !state.examSubmitted;
+    var ph = "";
+    for (var j=0;j<total;j++){
+      var q = state.pool[j];
+      var cls = "pcell";
+      if (j === state.idx) cls += " active";
+      else if (state.ans[q.id] !== undefined){
+        cls += isExam ? " done" : ((state.ans[q.id] === q.ans) ? " done" : " wrong");
+      }
+      ph += '<button class="' + cls + '" data-i="' + j + '" type="button">' + (j+1) + '</button>';
+    }
+    $("palette").innerHTML = ph;
+    var pcells = $("palette").querySelectorAll(".pcell");
+    for (var k=0;k<pcells.length;k++){
+      pcells[k].addEventListener("click", function(){
+        state.idx = +this.getAttribute("data-i");
+        closeDrawer();
+        renderAll();
+      });
+    }
+  }
+
+  function renderAll(){
+    renderChapters();
+    renderQuestion();
+    renderProgress();
+  }
+
+  // Drawer open/close
+  function openDrawer(){ $("drawer").classList.add("open"); $("scrim").classList.add("show"); }
+  function closeDrawer(){ $("drawer").classList.remove("open"); $("scrim").classList.remove("show"); }
+  $("menuBtn").addEventListener("click", openDrawer);
+  $("closeDrawer").addEventListener("click", closeDrawer);
+  $("scrim").addEventListener("click", closeDrawer);
+  $("homeTopBtn").addEventListener("click", showHome);
+  $("dHomeBtn").addEventListener("click", function(){ closeDrawer(); showHome(); });
+
+  // Swipe from left edge
+  var sx = 0, sy = 0;
+  document.addEventListener("touchstart", function(e){
+    if (!e.touches.length) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive:true});
+  document.addEventListener("touchend", function(e){
+    if (!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (sx < 28 && dx > 60 && Math.abs(dx) > Math.abs(dy)) openDrawer();
+    if ($("drawer").classList.contains("open") && dx < -60 && Math.abs(dx) > Math.abs(dy)) closeDrawer();
+  }, {passive:true});
+
+  // Nav buttons
+  $("prevBtn").addEventListener("click", function(){ if (state.idx > 0){ state.idx--; renderAll(); } });
+  $("nextBtn").addEventListener("click", function(){
+    if (state.idx < state.pool.length - 1){ state.idx++; renderAll(); }
+    else submitExamAndOpenResult();
+  });
+
+  // Drawer filters
+  var typeBtns = $("typeChips").querySelectorAll("button");
+  for (var i=0;i<typeBtns.length;i++){
+    typeBtns[i].addEventListener("click", function(){
+      for (var j=0;j<typeBtns.length;j++) typeBtns[j].classList.remove("on");
+      this.classList.add("on");
+      state.qt = this.getAttribute("data-qt");
+      state.mode = "practice";
+      rebuildPool();
+    });
+  }
+  var setBtns = $("setChips").querySelectorAll("button");
+  for (var i=0;i<setBtns.length;i++){
+    setBtns[i].addEventListener("click", function(){
+      for (var j=0;j<setBtns.length;j++) setBtns[j].classList.remove("on");
+      this.classList.add("on");
+      state.limit = +this.getAttribute("data-n");
+      closeDrawer();
+      rebuildPool();
+    });
+  }
+  $("startCustom").addEventListener("click", function(){
+    var v = parseInt($("customN").value, 10);
+    if (!v || v < 1) return;
+    for (var j=0;j<setBtns.length;j++) setBtns[j].classList.remove("on");
+    state.limit = v;
+    closeDrawer();
+    rebuildPool();
+  });
+
+  $("palToggle").addEventListener("click", function(){
+    var w = $("palWrap");
+    var hidden = w.classList.toggle("hide");
+    $("palToggleTxt").textContent = hidden ? "Show question numbers" : "Hide question numbers";
+    $("palArw").innerHTML = hidden ? "&#9660;" : "&#9650;";
+  });
+
+  // All Questions modal
+  function openAllModal(){
+    var isExam = state.mode.indexOf("exam") === 0 && !state.examSubmitted;
+    var h = "";
+    for (var i=0;i<state.pool.length;i++){
+      var q = state.pool[i];
+      var cls = "pcell";
+      if (i === state.idx) cls += " active";
+      else if (state.ans[q.id] !== undefined) cls += isExam ? " done" : ((state.ans[q.id] === q.ans) ? " done" : " wrong");
+      h += '<button class="' + cls + '" data-i="' + i + '" type="button">' + (i+1) + '</button>';
+    }
+    $("allGrid").innerHTML = h;
+    var bs = $("allGrid").querySelectorAll(".pcell");
+    for (var j=0;j<bs.length;j++){
+      bs[j].addEventListener("click", function(){
+        state.idx = +this.getAttribute("data-i");
+        $("modal").classList.add("hide");
+        renderAll();
+      });
+    }
+    $("modal").classList.remove("hide");
+  }
+  $("allBtn").addEventListener("click", function(){ closeDrawer(); openAllModal(); });
+  $("closeAll").addEventListener("click", function(){ $("modal").classList.add("hide"); });
+
+  $("jumpFirst").addEventListener("click", function(){
+    closeDrawer();
+    for (var i=0;i<state.pool.length;i++){
+      if (state.ans[state.pool[i].id] === undefined){ state.idx = i; renderAll(); return; }
+    }
+  });
+  $("restartBtn").addEventListener("click", function(){ closeDrawer(); rebuildPool(); });
+
+  // Result view
+  function openResult(){
+    var total = state.pool.length, ok = 0, bad = 0, un = 0, rh = "";
+    for (var i=0;i<total;i++){
+      var q = state.pool[i], ch = state.ans[q.id], cls = "rv";
+      if (ch === undefined) un++;
+      else if (ch === q.ans){ ok++; cls += " ok"; }
+      else { bad++; cls += " no"; }
+      rh += '<div class="' + cls + '">' +
+            '<div class="rvq"><span class="rvi">' + (i+1) + '</span>' + esc(q.q) + '</div>' +
+            '<div class="rvrow"><b>Your answer:</b> ' + (ch === undefined ? '<i>Unanswered</i>' : '<span class="' + (ch===q.ans?'yes':'no') + '">' + esc(ch) + '</span>') + '</div>' +
+            '<div class="rvrow"><b>Correct answer:</b> <span class="yes">' + esc(q.ans) + '</span></div>' +
+            '<div class="rve">' + esc(q.exp) + '</div></div>';
+    }
+    playTone("win");
+    $("scoreBig").textContent = ok + " / " + total;
+    var pct = total ? Math.round((ok / total) * 100) : 0;
+    $("scoreSub").textContent = "Accuracy: " + pct + "% · " + ok + " correct out of " + total;
+    $("kCorrect").textContent = ok;
+    $("kWrong").textContent = bad;
+    $("kUnans").textContent = un;
+    $("review").innerHTML = rh;
+    $("result").classList.remove("hide");
+  }
+  $("resBtn").addEventListener("click", submitExamAndOpenResult);
+  $("dResult").addEventListener("click", function(){ closeDrawer(); submitExamAndOpenResult(); });
+  $("backBtn").addEventListener("click", function(){ $("result").classList.add("hide"); });
+  $("resHomeBtn").addEventListener("click", function(){ $("result").classList.add("hide"); showHome(); });
+  $("againBtn").addEventListener("click", function(){ $("result").classList.add("hide"); rebuildPool(); });
+
+  // Explanations view
+  function openExpl(){
+    var h = "";
+    for (var i=0;i<state.pool.length;i++){
+      var q = state.pool[i];
+      h += '<div class="rv"><div class="rvq"><span class="rvi">' + (i+1) + '</span>' + esc(q.q) + '</div>' +
+           '<div class="rvrow"><b>Answer:</b> <span class="yes">' + esc(q.ans) + '</span></div>' +
+           '<div class="rve">' + esc(q.exp) + '</div></div>';
+    }
+    $("explList").innerHTML = h;
+    $("expl").classList.remove("hide");
+  }
+  $("explBtn").addEventListener("click", function(){ closeDrawer(); openExpl(); });
+  $("closeExpl").addEventListener("click", function(){ $("expl").classList.add("hide"); });
+
+  // Profile Modal
+  var pickedAv = (profile && profile.av) ? profile.av : "🎓";
+  var avBtns = $("avGrid").querySelectorAll(".av-btn");
+  for (var i=0;i<avBtns.length;i++){
+    avBtns[i].addEventListener("click", function(){
+      for (var j=0;j<avBtns.length;j++) avBtns[j].classList.remove("on");
+      this.classList.add("on");
+      pickedAv = this.getAttribute("data-av");
+    });
+  }
+  function openProfileModal(){
+    if (profile){
+      $("inName").value = profile.name || "";
+      $("inSchool").value = profile.school || "";
+      $("inStream").value = profile.stream || "Science";
+      $("inTarget").value = profile.target || "95%+";
+      pickedAv = profile.av || "🎓";
+      for (var j=0;j<avBtns.length;j++) avBtns[j].classList.toggle("on", avBtns[j].getAttribute("data-av") === pickedAv);
+    }
+    $("profileModal").classList.remove("hide");
+  }
+  $("editProfBtn").addEventListener("click", openProfileModal);
+  $("closeProfModal").addEventListener("click", function(){ $("profileModal").classList.add("hide"); });
+  $("saveProfBtn").addEventListener("click", function(){
+    var nm = ($("inName").value || "").trim() || "विद्यार्थी";
+    profile = {
+      name: nm,
+      school: ($("inSchool").value || "").trim(),
+      stream: $("inStream").value,
+      target: $("inTarget").value,
+      av: pickedAv
+    };
+    savePref("profile", profile);
+    $("profileModal").classList.add("hide");
+    renderProfileBar();
+  });
+
+  // Start Practice Launcher Modal
+  var lCfg = {sec:"all", qt:"all", mode:"practice", limit:20};
+  function renderLauncherChips(){
+    var sh = "";
+    for (var i=0;i<SECTIONS.length;i++){
+      var s = SECTIONS[i];
+      sh += '<button type="button" data-sec="' + s.id + '"' + (lCfg.sec === s.id ? ' class="on"' : '') + '>' + esc(s.name) + '</button>';
+    }
+    $("lSecChips").innerHTML = sh;
+    var sbs = $("lSecChips").querySelectorAll("button");
+    for (var j=0;j<sbs.length;j++){
+      sbs[j].addEventListener("click", function(){
+        lCfg.sec = this.getAttribute("data-sec");
+        renderLauncherChips();
+      });
+    }
+  }
+  function wireChipGroup(containerId, attr, key){
+    var bs = $(containerId).querySelectorAll("button");
+    for (var i=0;i<bs.length;i++){
+      bs[i].addEventListener("click", function(){
+        for (var j=0;j<bs.length;j++) bs[j].classList.remove("on");
+        this.classList.add("on");
+        var v = this.getAttribute(attr);
+        lCfg[key] = (key === "limit") ? +v : v;
+      });
+    }
+  }
+  wireChipGroup("lTypeChips", "data-qt", "qt");
+  wireChipGroup("lModeChips", "data-m", "mode");
+  wireChipGroup("lCountChips", "data-n", "limit");
+
+  $("startPracticeBtn").addEventListener("click", function(){
+    $("lMistakeCnt").textContent = stats.mistakes.length;
+    renderLauncherChips();
+    $("launcherModal").classList.remove("hide");
+  });
+  $("closeLauncher").addEventListener("click", function(){ $("launcherModal").classList.add("hide"); });
+  $("launchGoBtn").addEventListener("click", function(){
+    $("launcherModal").classList.add("hide");
+    state.sec = lCfg.sec;
+    state.qt = lCfg.qt;
+    state.mode = lCfg.mode;
+    state.limit = lCfg.limit;
+    rebuildPool();
+  });
+
+  // Home Quick Mode Buttons
+  $("homeMistakesBtn").addEventListener("click", function(){
+    state.mode = "mistakes"; state.limit = 0; rebuildPool();
+  });
+  $("homeExamBtn").addEventListener("click", function(){
+    state.sec = "all"; state.qt = "all"; state.mode = "exam15"; state.limit = 30; rebuildPool();
+  });
+  $("homeQuickAllBtn").addEventListener("click", function(){
+    state.sec = "all"; state.qt = "all"; state.mode = "practice"; state.limit = 20; rebuildPool();
+  });
+  $("homeCardsBtn").addEventListener("click", openAov);
+
+  // Install App Modal
+  function openInstallModal(){ $("installModal").classList.remove("hide"); }
+  $("installAppBtn").addEventListener("click", openInstallModal);
+  $("dInstallBtn").addEventListener("click", function(){ closeDrawer(); openInstallModal(); });
+  $("closeInstall").addEventListener("click", function(){ $("installModal").classList.add("hide"); });
+  $("nativeInstallBtn").addEventListener("click", function(){
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){ deferredPrompt = null; $("nativeInstallWrap").classList.add("hide"); }).catch(function(){});
+  });
+
+  // Appearance & Sound
+  function setTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    $("themeSw").classList.toggle("on", t === "dark");
+    savePref("theme", t);
+  }
+  $("themeSw").addEventListener("click", function(){
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  function setSound(on){
+    soundOn = on;
+    $("soundSw").classList.toggle("on", on);
+    $("soundTopBtn").innerHTML = on ? "&#128266;" : "&#128263;";
+    savePref("sound", on ? "1" : "0");
+  }
+  $("soundSw").addEventListener("click", function(){ setSound(!soundOn); });
+  $("soundTopBtn").addEventListener("click", function(){ setSound(!soundOn); });
+
+  function setFs(fs){
+    document.documentElement.setAttribute("data-fs", fs);
+    var btns = document.querySelectorAll(".seg button");
+    for (var i=0;i<btns.length;i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-fs") === String(fs));
+    savePref("fs", fs);
+  }
+  var fsBtns = document.querySelectorAll(".seg button");
+  for (var i=0;i<fsBtns.length;i++){
+    fsBtns[i].addEventListener("click", function(){ setFs(this.getAttribute("data-fs")); });
+  }
+
+  function setKbd(on){
+    document.documentElement.classList.toggle("kbd", on);
+    $("kbdSw").classList.toggle("on", on);
+    savePref("kbd", on ? "1" : "0");
+  }
+  $("kbdSw").addEventListener("click", function(){ setKbd(!document.documentElement.classList.contains("kbd")); });
+
+  // Flashcards, Slides & Master Table (#aov)
+  var aovSubj = "all", aovIdx = 0;
+  function getAovList(){ return aovSubj === "all" ? DATA : DATA.filter(function(x){ return x.subj === aovSubj; }); }
+  function renderAovCards(){
+    var list = getAovList();
+    if (aovIdx >= list.length) aovIdx = 0;
+    var item = list[aovIdx];
+    $("fcard").classList.remove("flip");
+    $("fFrontLbl").textContent = item.secName + " · #" + item.no;
+    $("fFront").textContent = item.ch;
+    $("fFrontSub").textContent = item.gen;
+    $("fBack").textContent = item.au;
+    $("fDob").textContent = item.dob;
+    $("fDod").textContent = item.dod;
+    $("fCnt").textContent = (aovIdx + 1) + " / " + list.length;
+
+    $("slide").classList.remove("show");
+    $("slSec").textContent = item.secName + " · Chapter " + item.no;
+    $("slCh").textContent = item.ch;
+    $("slAu").textContent = item.au;
+    $("slGen").textContent = "Genre / विधा: " + item.gen;
+    $("slDt").textContent = "Born: " + item.dob + "  |  Died: " + item.dod;
+    $("sCnt").textContent = (aovIdx + 1) + " / " + list.length;
+
+    var dh = "";
+    for (var i=0;i<list.length;i++) dh += '<i class="' + (i === aovIdx ? 'on' : '') + '" data-i="' + i + '"></i>';
+    $("dots").innerHTML = dh;
+    var ds = $("dots").querySelectorAll("i");
+    for (var j=0;j<ds.length;j++){
+      ds[j].addEventListener("click", function(){ aovIdx = +this.getAttribute("data-i"); renderAovCards(); });
+    }
+
+    $("dcard").classList.remove("flip");
+    $("dFront").textContent = item.au;
+    $("dFrontSub").textContent = item.ch + " (" + item.gen + ")";
+    $("dDob").textContent = item.dob;
+    $("dDod").textContent = item.dod;
+    $("dCnt").textContent = (aovIdx + 1) + " / " + list.length;
+  }
+
+  function renderMasterTable(){
+    var q = ($("tblSearch").value || "").toLowerCase().trim();
+    var list = getAovList(), h = "", lastSec = "";
+    for (var i=0;i<list.length;i++){
+      var r = list[i];
+      if (q){
+        var hay = (r.ch+" "+r.au+" "+r.gen+" "+r.dob+" "+r.dod+" "+r.secName).toLowerCase();
+        if (hay.indexOf(q) === -1) continue;
+      }
+      if (r.secName !== lastSec){ lastSec = r.secName; h += '<tr class="sec-row"><td colspan="6">' + esc(lastSec) + '</td></tr>'; }
+      h += '<tr><td>'+r.no+'</td><td><b>'+esc(r.ch)+'</b></td><td>'+esc(r.au)+'</td><td>'+esc(r.gen)+'</td><td>'+esc(r.dob)+'</td><td>'+esc(r.dod)+'</td></tr>';
+    }
+    $("tblBody").innerHTML = h || '<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--ink2)">No matching records</td></tr>';
+  }
+
+  function openAov(){ closeDrawer(); $("aov").classList.add("on"); renderAovCards(); renderMasterTable(); }
+  $("authBtn").addEventListener("click", openAov);
+  $("topCardBtn").addEventListener("click", openAov);
+  $("aovClose").addEventListener("click", function(){ $("aov").classList.remove("on"); });
+
+  var aovTabBtns = $("aovTabs").querySelectorAll("button");
+  for (var i=0;i<aovTabBtns.length;i++){
+    aovTabBtns[i].addEventListener("click", function(){
+      for (var j=0;j<aovTabBtns.length;j++) aovTabBtns[j].classList.remove("on");
+      this.classList.add("on");
+      var t = this.getAttribute("data-t");
+      $("paneCards").classList.toggle("on", t === "cards");
+      $("paneSlides").classList.toggle("on", t === "slides");
+      $("paneDob").classList.toggle("on", t === "dob");
+      $("paneTable").classList.toggle("on", t === "table");
+    });
+  }
+  var aovSubjBtns = $("aovSubjChips").querySelectorAll("button");
+  for (var i=0;i<aovSubjBtns.length;i++){
+    aovSubjBtns[i].addEventListener("click", function(){
+      for (var j=0;j<aovSubjBtns.length;j++) aovSubjBtns[j].classList.remove("on");
+      this.classList.add("on");
+      aovSubj = this.getAttribute("data-s"); aovIdx = 0; renderAovCards(); renderMasterTable();
+    });
+  }
+  $("fcard").addEventListener("click", function(){ this.classList.toggle("flip"); });
+  $("dcard").addEventListener("click", function(){ this.classList.toggle("flip"); });
+  $("slide").addEventListener("click", function(){ this.classList.toggle("show"); });
+  $("tblSearch").addEventListener("input", renderMasterTable);
+
+  function aovStep(delta){ var len = getAovList().length; aovIdx = (aovIdx + delta + len) % len; renderAovCards(); }
+  $("fPrev").addEventListener("click", function(){ aovStep(-1); });
+  $("fNext").addEventListener("click", function(){ aovStep(1); });
+  $("sPrev").addEventListener("click", function(){ aovStep(-1); });
+  $("sNext").addEventListener("click", function(){ aovStep(1); });
+  $("dPrev").addEventListener("click", function(){ aovStep(-1); });
+  $("dNext").addEventListener("click", function(){ aovStep(1); });
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", function(e){
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+    var k = e.key;
+    if (k === "Escape"){
+      if ($("aov").classList.contains("on")){ $("aov").classList.remove("on"); return; }
+      if (!$("profileModal").classList.contains("hide")){ $("profileModal").classList.add("hide"); return; }
+      if (!$("launcherModal").classList.contains("hide")){ $("launcherModal").classList.add("hide"); return; }
+      if (!$("installModal").classList.contains("hide")){ $("installModal").classList.add("hide"); return; }
+      if (!$("modal").classList.contains("hide")){ $("modal").classList.add("hide"); return; }
+      if (!$("result").classList.contains("hide")){ $("result").classList.add("hide"); return; }
+      if (!$("expl").classList.contains("hide")){ $("expl").classList.add("hide"); return; }
+      closeDrawer();
+      return;
+    }
+    if ($("aov").classList.contains("on")){
+      if (k === "ArrowRight") aovStep(1);
+      else if (k === "ArrowLeft") aovStep(-1);
+      return;
+    }
+    if (k === "h" || k === "H"){ showHome(); return; }
+    if (k === "m" || k === "M"){ if ($("drawer").classList.contains("open")) closeDrawer(); else openDrawer(); return; }
+    if (k === "t" || k === "T"){ setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); return; }
+    if (state.view !== "quiz") return;
+
+    if (k === "1" || k === "a" || k === "A") chooseOption(0);
+    else if (k === "2" || k === "b" || k === "B") chooseOption(1);
+    else if (k === "3") chooseOption(2);
+    else if (k === "4" || k === "d" || k === "D") chooseOption(3);
+    else if (k === "ArrowRight" || k === "Enter"){ if (state.idx < state.pool.length - 1){ state.idx++; renderAll(); } }
+    else if (k === "ArrowLeft"){ if (state.idx > 0){ state.idx--; renderAll(); } }
+    else if (k === "q" || k === "Q") openAllModal();
+    else if (k === "r" || k === "R") submitExamAndOpenResult();
+    else if (k === "x" || k === "X") openExpl();
+    else if (k === "e" || k === "E"){
+      var q = state.pool[state.idx];
+      if (q){ state.showExp[q.id] = !state.showExp[q.id]; renderQuestion(); }
+    }
+  });
+
+  // Init
+  setTheme(loadPref("theme", "light"));
+  setFs(loadPref("fs", "2"));
+  setSound(soundOn);
+  setKbd(loadPref("kbd", "0") === "1");
+  renderChapters();
+  showHome();
+  if (!profile) openProfileModal();
+})();
+</script>
+</body>
+</html>
